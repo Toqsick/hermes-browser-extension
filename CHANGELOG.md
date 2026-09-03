@@ -19,6 +19,8 @@
 - Fixed startup loading freeze: restored sequential readiness step reporting with strict timeouts preventing loopback gateway endpoint hangs.
 - Fixed false "Invalid gateway API key API_SERVER_KEY" error banners on named profiles by enabling loopback browser pairing token authorization and direct dashboard WebSocket transport fallback.
 - Fixed tab context scope regression: "Page only" mode now truthfully displays `1/N` tabs in prompt, marks the active page `IN`, marks all other tabs `OUT`, and strictly isolates prompt payload tabs so the AI model never receives unselected browser tabs.
+- Fixed provider request rejections being swallowed during streaming turns: 4xx responses from the Hermes gateway are now classified as rejected instead of retried or surfaced as a generic error, the provider's error detail is parsed and redacted, and the side panel shows "Model option rejected" (e.g. an unsupported reasoning effort) or "Hermes request rejected" while preserving the draft for resend and keeping the gateway shown as connected ([PR #80](https://github.com/abundantbeing/hermes-browser-extension/pull/80)).
+- Extended that rejection handling to every transport: dashboard and remote WebSocket completion/error payloads carrying a provider-layer `error_surface` (or a reasoning-effort rejection text) now fail the turn with an explicit "Provider request rejected" / "Provider turn failed" message instead of resolving as a successful turn or reporting "Could not reach the Hermes dashboard" in remote mode, and the non-streaming REST fallback paths apply the same classification ([PR #81](https://github.com/abundantbeing/hermes-browser-extension/pull/81)).
 
 ## [0.3.1] - 2026-08-27
 
